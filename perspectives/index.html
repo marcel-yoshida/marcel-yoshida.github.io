@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-z4jru4n3><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Press &amp; Perspectives — Marcel Yoshida</title><meta name="description" content="Selected conversations: a curated record of ideas, interviews and editorial recognition."><link rel="canonical" href="https://marcel-yoshida.github.io/perspectives/"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141614"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Marcel Yoshida"><meta property="og:title" content="Press &amp; Perspectives — Marcel Yoshida"><meta property="og:description" content="Selected conversations: a curated record of ideas, interviews and editorial recognition."><meta property="og:url" content="https://marcel-yoshida.github.io/perspectives/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://marcel-yoshida.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marcel Yoshida. Leadership. Engineering. Art."><meta name="twitter:card" content="summary_large_image"><script>/*
+ * Letter roll — entrance (and optional hover) of the main heading on each page.
+ * Inlined in <head> (see BaseLayout) so text is split before first paint.
+ *
+ * enter(el): called by RollText.astro. Letters slide up inside their own mask,
+ *   left to right (animation "letter-up"). Screen readers get an intact copy.
+ * bindHover(target, letters): on pointer enter, the letters roll out upward
+ *   and back in from below, staggered in the pointer's direction (entering
+ *   from the right runs last → first, from the left first → last).
+ *
+ * Nothing is split with reduced motion; hover only binds on hover devices.
+ */
+window.__roll = (function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hover = matchMedia('(hover: hover)').matches;
+  var STAGGER = 28; // ms between letters…
+  var MAX_SPREAD = 280; // …but the whole sequence never spreads over more than this
+
+  function split(el) {
+    var words = el.textContent.trim().split(/\s+/);
+    var i = 0;
+    var out = [];
+    el.textContent = '';
+    el.setAttribute('aria-hidden', 'true');
+    words.forEach(function (word, w) {
+      if (w) el.appendChild(document.createTextNode(' '));
+      var wordEl = document.createElement('span');
+      wordEl.className = 'roll-word';
+      var letters = [];
+      Array.from(word).forEach(function (ch) {
+        var mask = document.createElement('span');
+        mask.className = 'roll-ch';
+        var inner = document.createElement('span');
+        inner.textContent = ch;
+        inner.style.setProperty('--i', i++);
+        mask.appendChild(inner);
+        wordEl.appendChild(mask);
+        letters.push(inner);
+      });
+      el.appendChild(wordEl);
+      out.push({ el: wordEl, letters: letters });
+    });
+    el.addEventListener('animationend', function (e) {
+      // Once a letter has entered, drop the entrance animation so it never replays.
+      if (e.animationName === 'letter-up') e.target.classList.add('is-in');
+      if (e.animationName === 'letter-roll') e.target.classList.remove('is-rolling');
+    });
+    return out;
+  }
+
+  function bindHover(target, letters) {
+    if (!hover) return;
+    target.addEventListener('pointerenter', function (e) {
+      var busy = letters.some(function (l) {
+        return !l.classList.contains('is-in') || l.classList.contains('is-rolling');
+      });
+      if (busy) return;
+      var box = target.getBoundingClientRect();
+      var fromRight = e.clientX > box.left + box.width / 2;
+      var stagger = Math.min(STAGGER, MAX_SPREAD / Math.max(1, letters.length - 1));
+      letters.forEach(function (l, k) {
+        var step = fromRight ? letters.length - 1 - k : k;
+        l.style.setProperty('--roll-delay', Math.round(step * stagger) + 'ms');
+        l.classList.add('is-rolling');
+      });
+    });
+  }
+
+  function enter(el) {
+    if (reduce) return;
+    var copy = document.createElement('span');
+    copy.className = 'visually-hidden';
+    copy.textContent = el.textContent;
+    el.parentNode.insertBefore(copy, el);
+    var words = split(el);
+    // 20 ms between letters; long titles share the same overall time.
+    var count = words.reduce(function (n, w) { return n + w.letters.length; }, 0);
+    el.style.setProperty('--stagger', Math.min(20, 400 / Math.max(1, count - 1)) + 'ms');
+    if (el.hasAttribute('data-hover')) {
+      words.forEach(function (w) { bindHover(w.el, w.letters); });
+    }
+  }
+
+  return { enter: enter };
+})();
+</script><link rel="stylesheet" href="/_astro/RollText.xfGWSjE2.css"><style>li[data-astro-cid-uc5xe6py]{border-bottom:1px solid var(--rule)}.row[data-astro-cid-uc5xe6py]{grid-template-columns:minmax(0,2.4fr) minmax(0,7fr) minmax(0,1.4fr);align-items:center;gap:.5rem clamp(1rem,2vw,2rem);min-height:4.5rem;padding:1rem clamp(0rem,1vw,1rem);text-decoration:none;display:grid}.publication[data-astro-cid-uc5xe6py]{color:var(--accent);font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.01em;font-weight:700}.title[data-astro-cid-uc5xe6py]{font-size:var(--fs-item);letter-spacing:-.005em;text-wrap:pretty;font-weight:700;line-height:1.2}.dest[data-astro-cid-uc5xe6py]{color:var(--muted);font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}.linked[data-astro-cid-uc5xe6py]:focus-visible{outline-offset:-2px}@media (width>=900px) and (height>=520px){.row[data-astro-cid-uc5xe6py]{min-height:3.25rem;padding-block:.5rem}.title[data-astro-cid-uc5xe6py]{font-size:1.5rem}}@media (width<=767px){.row[data-astro-cid-uc5xe6py]{grid-template-columns:1fr;gap:.35rem;padding-inline:0}.linked[data-astro-cid-uc5xe6py]{margin-inline:-.75rem;padding-inline:.75rem}.dest[data-astro-cid-uc5xe6py]{white-space:normal}}.intro-block[data-astro-cid-c6zwtty5]{padding-top:clamp(1.5rem,3vw,2.75rem)}.page-name[data-astro-cid-c6zwtty5]{margin-top:clamp(1.25rem,2.5vw,2.25rem)}.lead[data-astro-cid-c6zwtty5]{font-size:var(--fs-body);margin-top:.75rem}.list[data-astro-cid-c6zwtty5]{border-top:1px solid var(--rule);margin-top:clamp(1.5rem,2.5vw,2rem)}@media (width>=900px) and (height>=520px){.list[data-astro-cid-c6zwtty5]{flex-direction:column;flex:1;min-height:0;display:flex}.list[data-astro-cid-c6zwtty5]>li{flex:1;display:flex}.list[data-astro-cid-c6zwtty5]>li>*{flex:1}}
+</style></head><body data-astro-cid-z4jru4n3><a class="skip-link" href="#main" data-astro-cid-z4jru4n3>Skip to content</a><header class="wrap" data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-fill aria-label="Marcel Yoshida, home" data-astro-cid-nen7h5rs><span class="mark" aria-hidden="true" data-astro-cid-nen7h5rs></span><span data-astro-cid-nen7h5rs>Marcel Yoshida</span></a><nav aria-label="Main" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Home</span></a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>About</span></a></li><li data-astro-cid-nen7h5rs><a href="/perspectives/" aria-current="page" data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Perspectives</span></a></li><li data-astro-cid-nen7h5rs><a href="/contact/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Contact</span></a></li></ul></nav></div></header><main id="main" class="wrap" data-astro-cid-z4jru4n3><header class="intro-block" data-astro-cid-c6zwtty5><p class="label reveal" data-astro-cid-c6zwtty5>Press &amp; Perspectives</p><p class="page-name" data-astro-cid-c6zwtty5><span class="roll-text">Marcel Yoshida</span><script>window.__roll.enter(document.currentScript.previousElementSibling);</script></p><h1 class="page-title" data-astro-cid-c6zwtty5><span class="line" data-astro-cid-c6zwtty5><span class="line-inner" style="--delay: 320ms" data-astro-cid-c6zwtty5>Selected conversations.</span></span></h1><p class="lead reveal" style="--delay: 520ms" data-astro-cid-c6zwtty5>A curated record of ideas, interviews and editorial recognition.</p></header><ul class="list stagger" style="--from: 600ms" aria-label="Press and publications" data-astro-cid-c6zwtty5><li data-astro-cid-uc5xe6py><a href="https://www.theshiftmagazine.co/marcel-yoshida" target="_blank" rel="noopener" data-fill aria-label="The Bridge: The Journey of Marcel Yoshida, The Shift. Interview, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>The Shift</span><span class="title" data-astro-cid-uc5xe6py>The Bridge: The Journey of Marcel Yoshida</span><span class="dest" data-astro-cid-uc5xe6py>Interview<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li><li data-astro-cid-uc5xe6py><a href="https://bonnetmagazine.com/blogs/news/the-man-behind-the-machines-marcel-yoshida" target="_blank" rel="noopener" data-fill aria-label="The Man Behind the Machines | Marcel Yoshida, Bonnet Magazine. Article, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>Bonnet Magazine</span><span class="title" data-astro-cid-uc5xe6py>The Man Behind the Machines | Marcel Yoshida</span><span class="dest" data-astro-cid-uc5xe6py>Article<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li><li data-astro-cid-uc5xe6py><a href="https://businessdeccan.com/the-global-odyssey-of-marcel-yoshida-a-leader-redefining-excellence-and-business-vision-in-the-automotive-industry/" target="_blank" rel="noopener" data-fill aria-label="The Global Odyssey of Marcel Yoshida: A Leader Redefining Excellence and Business Vision in the Automotive Industry, Business Deccan. Article, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>Business Deccan</span><span class="title" data-astro-cid-uc5xe6py>The Global Odyssey of Marcel Yoshida: A Leader Redefining Excellence and Business Vision in the Automotive Industry</span><span class="dest" data-astro-cid-uc5xe6py>Article<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li><li data-astro-cid-uc5xe6py><a href="https://www.octane-magazine.com/news/chopard-and-zagato-reveal-innovative-lab-one-concept-wristwatch-at-retromobile-2026/" target="_blank" rel="noopener" data-fill aria-label="World premiere of ultra-limited automotive inspired watch at Rétromobile Paris, Octane UK. Article, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>Octane UK</span><span class="title" data-astro-cid-uc5xe6py>World premiere of ultra-limited automotive inspired watch at Rétromobile Paris</span><span class="dest" data-astro-cid-uc5xe6py>Article<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li><li data-astro-cid-uc5xe6py><a href="https://banq.overdrive.com/media/13572474" target="_blank" rel="noopener" data-fill aria-label="Past, Present &amp; Future, duPont REGISTRY. View issue, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>duPont REGISTRY</span><span class="title" data-astro-cid-uc5xe6py>Past, Present &amp; Future</span><span class="dest" data-astro-cid-uc5xe6py>View issue<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li><li data-astro-cid-uc5xe6py><a href="https://octane.jp/articles/detail/11770/1/1/1" target="_blank" rel="noopener" data-fill aria-label="A Special Event in Tokyo, Octane Japan. Article, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>Octane Japan</span><span class="title" data-astro-cid-uc5xe6py>A Special Event in Tokyo</span><span class="dest" data-astro-cid-uc5xe6py>Article<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li><li data-astro-cid-uc5xe6py><a href="https://www.gressive.jp/brand/chopard/news/341339" target="_blank" rel="noopener" data-fill aria-label="Growing awareness in Japan, Gressive Japan. Article, opens in a new tab" data-astro-cid-uc5xe6py="true" class="row linked"><span class="publication" data-astro-cid-uc5xe6py>Gressive Japan</span><span class="title" data-astro-cid-uc5xe6py>Growing awareness in Japan</span><span class="dest" data-astro-cid-uc5xe6py>Article<span class="slash-sep" aria-hidden="true" data-astro-cid-uc5xe6py>/</span></span></a></li></ul></main><script type="module">document.querySelectorAll(`a[data-fill]`).forEach(e=>{let t=document.createElement(`span`);t.className=`fill-layer`,t.setAttribute(`aria-hidden`,`true`),e.childNodes.forEach(e=>t.append(e.cloneNode(!0))),e.append(t)});</script></body></html>

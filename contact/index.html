@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-z4jru4n3><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact — Marcel Yoshida</title><meta name="description" content="Professional inquiries and interview requests for Marcel Yoshida."><link rel="canonical" href="https://marcel-yoshida.github.io/contact/"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141614"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Marcel Yoshida"><meta property="og:title" content="Contact — Marcel Yoshida"><meta property="og:description" content="Professional inquiries and interview requests for Marcel Yoshida."><meta property="og:url" content="https://marcel-yoshida.github.io/contact/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://marcel-yoshida.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marcel Yoshida. Leadership. Engineering. Art."><meta name="twitter:card" content="summary_large_image"><script>/*
+ * Letter roll — entrance (and optional hover) of the main heading on each page.
+ * Inlined in <head> (see BaseLayout) so text is split before first paint.
+ *
+ * enter(el): called by RollText.astro. Letters slide up inside their own mask,
+ *   left to right (animation "letter-up"). Screen readers get an intact copy.
+ * bindHover(target, letters): on pointer enter, the letters roll out upward
+ *   and back in from below, staggered in the pointer's direction (entering
+ *   from the right runs last → first, from the left first → last).
+ *
+ * Nothing is split with reduced motion; hover only binds on hover devices.
+ */
+window.__roll = (function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hover = matchMedia('(hover: hover)').matches;
+  var STAGGER = 28; // ms between letters…
+  var MAX_SPREAD = 280; // …but the whole sequence never spreads over more than this
+
+  function split(el) {
+    var words = el.textContent.trim().split(/\s+/);
+    var i = 0;
+    var out = [];
+    el.textContent = '';
+    el.setAttribute('aria-hidden', 'true');
+    words.forEach(function (word, w) {
+      if (w) el.appendChild(document.createTextNode(' '));
+      var wordEl = document.createElement('span');
+      wordEl.className = 'roll-word';
+      var letters = [];
+      Array.from(word).forEach(function (ch) {
+        var mask = document.createElement('span');
+        mask.className = 'roll-ch';
+        var inner = document.createElement('span');
+        inner.textContent = ch;
+        inner.style.setProperty('--i', i++);
+        mask.appendChild(inner);
+        wordEl.appendChild(mask);
+        letters.push(inner);
+      });
+      el.appendChild(wordEl);
+      out.push({ el: wordEl, letters: letters });
+    });
+    el.addEventListener('animationend', function (e) {
+      // Once a letter has entered, drop the entrance animation so it never replays.
+      if (e.animationName === 'letter-up') e.target.classList.add('is-in');
+      if (e.animationName === 'letter-roll') e.target.classList.remove('is-rolling');
+    });
+    return out;
+  }
+
+  function bindHover(target, letters) {
+    if (!hover) return;
+    target.addEventListener('pointerenter', function (e) {
+      var busy = letters.some(function (l) {
+        return !l.classList.contains('is-in') || l.classList.contains('is-rolling');
+      });
+      if (busy) return;
+      var box = target.getBoundingClientRect();
+      var fromRight = e.clientX > box.left + box.width / 2;
+      var stagger = Math.min(STAGGER, MAX_SPREAD / Math.max(1, letters.length - 1));
+      letters.forEach(function (l, k) {
+        var step = fromRight ? letters.length - 1 - k : k;
+        l.style.setProperty('--roll-delay', Math.round(step * stagger) + 'ms');
+        l.classList.add('is-rolling');
+      });
+    });
+  }
+
+  function enter(el) {
+    if (reduce) return;
+    var copy = document.createElement('span');
+    copy.className = 'visually-hidden';
+    copy.textContent = el.textContent;
+    el.parentNode.insertBefore(copy, el);
+    var words = split(el);
+    // 20 ms between letters; long titles share the same overall time.
+    var count = words.reduce(function (n, w) { return n + w.letters.length; }, 0);
+    el.style.setProperty('--stagger', Math.min(20, 400 / Math.max(1, count - 1)) + 'ms');
+    if (el.hasAttribute('data-hover')) {
+      words.forEach(function (w) { bindHover(w.el, w.letters); });
+    }
+  }
+
+  return { enter: enter };
+})();
+</script><link rel="stylesheet" href="/_astro/RollText.xfGWSjE2.css"><style>li[data-astro-cid-cjsrnwsg]{border-bottom:1px solid var(--rule)}.social[data-astro-cid-cjsrnwsg]{grid-template-columns:auto 1fr auto;align-items:center;gap:1.25rem;min-height:clamp(5rem,7.5vw,6.875rem);padding:1rem clamp(.5rem,2.5vw,2.25rem) 1rem clamp(.5rem,1.4vw,1.25rem);text-decoration:none;display:grid}.icon[data-astro-cid-cjsrnwsg]{place-items:center;width:2.6rem;height:2.6rem;display:grid}.icon[data-astro-cid-cjsrnwsg] svg[data-astro-cid-cjsrnwsg]{width:100%;height:100%}.icon[data-astro-cid-cjsrnwsg].linkedin{background:var(--accent);color:var(--on-accent);padding:.2rem}.icon[data-astro-cid-cjsrnwsg].instagram{color:var(--accent)}.name[data-astro-cid-cjsrnwsg]{letter-spacing:-.01em;font-size:clamp(1.5rem,1.2rem + 1vw,2.25rem);font-weight:700}.slash[data-astro-cid-cjsrnwsg]{color:var(--accent);font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}.linked[data-astro-cid-cjsrnwsg]:focus-visible{outline-offset:-2px}.intro-block[data-astro-cid-6bfsojfh]{padding-top:clamp(1.5rem,3vw,2.75rem)}.page-name[data-astro-cid-6bfsojfh]{margin-top:clamp(1.25rem,2.5vw,2.25rem)}.body[data-astro-cid-6bfsojfh]{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);margin-top:clamp(2rem,4vw,3.5rem);display:grid}.text[data-astro-cid-6bfsojfh]{max-width:40ch;font-size:var(--fs-body);grid-column:1/span 6;padding-top:.75rem}.links[data-astro-cid-6bfsojfh]{border-top:1px solid var(--rule);grid-column:7/-1;align-self:start}@media (width<=767px){.text[data-astro-cid-6bfsojfh],.links[data-astro-cid-6bfsojfh]{grid-column:1/-1}.links[data-astro-cid-6bfsojfh]{margin-top:2rem}}
+</style></head><body data-astro-cid-z4jru4n3><a class="skip-link" href="#main" data-astro-cid-z4jru4n3>Skip to content</a><header class="wrap" data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-fill aria-label="Marcel Yoshida, home" data-astro-cid-nen7h5rs><span class="mark" aria-hidden="true" data-astro-cid-nen7h5rs></span><span data-astro-cid-nen7h5rs>Marcel Yoshida</span></a><nav aria-label="Main" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Home</span></a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>About</span></a></li><li data-astro-cid-nen7h5rs><a href="/perspectives/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Perspectives</span></a></li><li data-astro-cid-nen7h5rs><a href="/contact/" aria-current="page" data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Contact</span></a></li></ul></nav></div></header><main id="main" class="wrap" data-astro-cid-z4jru4n3><header class="intro-block" data-astro-cid-6bfsojfh><p class="label reveal" data-astro-cid-6bfsojfh>Contact</p><p class="page-name" data-astro-cid-6bfsojfh><span class="roll-text">Marcel Yoshida</span><script>window.__roll.enter(document.currentScript.previousElementSibling);</script></p><h1 class="page-title" data-astro-cid-6bfsojfh><span class="line" data-astro-cid-6bfsojfh><span class="line-inner" style="--delay: 320ms" data-astro-cid-6bfsojfh>Professional inquiries.</span></span></h1></header><div class="body" data-astro-cid-6bfsojfh><p class="text reveal" style="--delay: 520ms" data-astro-cid-6bfsojfh>For professional inquiries and interview requests, connect with Marcel Yoshida through LinkedIn or Instagram.</p><ul class="links stagger" style="--from: 600ms" aria-label="Social profiles" data-astro-cid-6bfsojfh><li data-astro-cid-cjsrnwsg><a href="https://www.linkedin.com/in/marcel-yoshida-54266b185/" target="_blank" rel="noopener me" data-fill aria-label="LinkedIn, opens in a new tab" data-astro-cid-cjsrnwsg="true" class="social linked"><span class="icon linkedin" aria-hidden="true" data-astro-cid-cjsrnwsg><svg viewBox="0 0 24 24" width="24" height="24" data-astro-cid-cjsrnwsg><path fill="currentColor" d="M5.2 8.6h3v9.9h-3zM6.7 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 8.6h2.9v1.4h.04c.4-.76 1.38-1.56 2.85-1.56 3.05 0 3.61 2 3.61 4.6v5.46h-3v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-3z" data-astro-cid-cjsrnwsg></path></svg></span><span class="name" data-astro-cid-cjsrnwsg>LinkedIn</span><span class="slash" aria-hidden="true" data-astro-cid-cjsrnwsg>/</span></a></li><li data-astro-cid-cjsrnwsg><a href="https://www.instagram.com/marcel.yoshida/" target="_blank" rel="noopener me" data-fill aria-label="Instagram, opens in a new tab" data-astro-cid-cjsrnwsg="true" class="social linked"><span class="icon instagram" aria-hidden="true" data-astro-cid-cjsrnwsg><svg viewBox="0 0 24 24" width="24" height="24" data-astro-cid-cjsrnwsg><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-cjsrnwsg></rect><circle cx="12" cy="12.5" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-cjsrnwsg></circle><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" data-astro-cid-cjsrnwsg></circle></svg></span><span class="name" data-astro-cid-cjsrnwsg>Instagram</span><span class="slash" aria-hidden="true" data-astro-cid-cjsrnwsg>/</span></a></li></ul></div></main><script type="module">document.querySelectorAll(`a[data-fill]`).forEach(e=>{let t=document.createElement(`span`);t.className=`fill-layer`,t.setAttribute(`aria-hidden`,`true`),e.childNodes.forEach(e=>t.append(e.cloneNode(!0))),e.append(t)});</script></body></html>

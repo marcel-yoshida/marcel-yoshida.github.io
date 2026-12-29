@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-z4jru4n3><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About — Marcel Yoshida</title><meta name="description" content="A career across disciplines and cultures: engineering, leadership and culture."><link rel="canonical" href="https://marcel-yoshida.github.io/about/"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141614"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Marcel Yoshida"><meta property="og:title" content="About — Marcel Yoshida"><meta property="og:description" content="A career across disciplines and cultures: engineering, leadership and culture."><meta property="og:url" content="https://marcel-yoshida.github.io/about/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://marcel-yoshida.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marcel Yoshida. Leadership. Engineering. Art."><meta name="twitter:card" content="summary_large_image"><script>/*
+ * Letter roll — entrance (and optional hover) of the main heading on each page.
+ * Inlined in <head> (see BaseLayout) so text is split before first paint.
+ *
+ * enter(el): called by RollText.astro. Letters slide up inside their own mask,
+ *   left to right (animation "letter-up"). Screen readers get an intact copy.
+ * bindHover(target, letters): on pointer enter, the letters roll out upward
+ *   and back in from below, staggered in the pointer's direction (entering
+ *   from the right runs last → first, from the left first → last).
+ *
+ * Nothing is split with reduced motion; hover only binds on hover devices.
+ */
+window.__roll = (function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hover = matchMedia('(hover: hover)').matches;
+  var STAGGER = 28; // ms between letters…
+  var MAX_SPREAD = 280; // …but the whole sequence never spreads over more than this
+
+  function split(el) {
+    var words = el.textContent.trim().split(/\s+/);
+    var i = 0;
+    var out = [];
+    el.textContent = '';
+    el.setAttribute('aria-hidden', 'true');
+    words.forEach(function (word, w) {
+      if (w) el.appendChild(document.createTextNode(' '));
+      var wordEl = document.createElement('span');
+      wordEl.className = 'roll-word';
+      var letters = [];
+      Array.from(word).forEach(function (ch) {
+        var mask = document.createElement('span');
+        mask.className = 'roll-ch';
+        var inner = document.createElement('span');
+        inner.textContent = ch;
+        inner.style.setProperty('--i', i++);
+        mask.appendChild(inner);
+        wordEl.appendChild(mask);
+        letters.push(inner);
+      });
+      el.appendChild(wordEl);
+      out.push({ el: wordEl, letters: letters });
+    });
+    el.addEventListener('animationend', function (e) {
+      // Once a letter has entered, drop the entrance animation so it never replays.
+      if (e.animationName === 'letter-up') e.target.classList.add('is-in');
+      if (e.animationName === 'letter-roll') e.target.classList.remove('is-rolling');
+    });
+    return out;
+  }
+
+  function bindHover(target, letters) {
+    if (!hover) return;
+    target.addEventListener('pointerenter', function (e) {
+      var busy = letters.some(function (l) {
+        return !l.classList.contains('is-in') || l.classList.contains('is-rolling');
+      });
+      if (busy) return;
+      var box = target.getBoundingClientRect();
+      var fromRight = e.clientX > box.left + box.width / 2;
+      var stagger = Math.min(STAGGER, MAX_SPREAD / Math.max(1, letters.length - 1));
+      letters.forEach(function (l, k) {
+        var step = fromRight ? letters.length - 1 - k : k;
+        l.style.setProperty('--roll-delay', Math.round(step * stagger) + 'ms');
+        l.classList.add('is-rolling');
+      });
+    });
+  }
+
+  function enter(el) {
+    if (reduce) return;
+    var copy = document.createElement('span');
+    copy.className = 'visually-hidden';
+    copy.textContent = el.textContent;
+    el.parentNode.insertBefore(copy, el);
+    var words = split(el);
+    // 20 ms between letters; long titles share the same overall time.
+    var count = words.reduce(function (n, w) { return n + w.letters.length; }, 0);
+    el.style.setProperty('--stagger', Math.min(20, 400 / Math.max(1, count - 1)) + 'ms');
+    if (el.hasAttribute('data-hover')) {
+      words.forEach(function (w) { bindHover(w.el, w.letters); });
+    }
+  }
+
+  return { enter: enter };
+})();
+</script><link rel="stylesheet" href="/_astro/RollText.xfGWSjE2.css"><style>.figure[data-astro-cid-hikbld7d]{flex-direction:column;display:flex}.frame[data-astro-cid-hikbld7d]{aspect-ratio:var(--ratio);background:var(--placeholder);overflow:hidden}.frame[data-astro-cid-hikbld7d]:has(img){mask-image:linear-gradient(to right, transparent, #00000080 calc(var(--fade-left,5%) / 2), #000 var(--fade-left,5%)), linear-gradient(to left, transparent, #00000080 calc(var(--fade-right,5%) / 2), #000 var(--fade-right,5%)), linear-gradient(to bottom, transparent, #00000080 calc(var(--fade-top,6%) / 2), #000 var(--fade-top,6%)), linear-gradient(to top, transparent, #00000080 calc(var(--fade-bottom,6%) / 2), #000 var(--fade-bottom,6%));background:0 0;mask-repeat:no-repeat;mask-composite:intersect}.frame[data-astro-cid-hikbld7d] img[data-astro-cid-hikbld7d]{object-fit:cover;background-size:cover;width:100%;height:100%}.placeholder[data-astro-cid-hikbld7d]{background:linear-gradient(135deg, transparent 49.8%, #78827359 50%, transparent 50.2%), linear-gradient(45deg, transparent 49.8%, #78827359 50%, transparent 50.2%), var(--placeholder);width:100%;height:100%;color:var(--muted);font-size:var(--fs-meta);letter-spacing:.06em;text-transform:uppercase;text-align:center;place-items:center;padding:1rem;display:grid}.placeholder[data-astro-cid-hikbld7d] span[data-astro-cid-hikbld7d]{background:var(--placeholder);padding:.25rem .5rem}@media (width>=900px) and (height>=520px){.fill[data-astro-cid-hikbld7d]{height:100%;min-height:0}.fill[data-astro-cid-hikbld7d] .frame[data-astro-cid-hikbld7d]{aspect-ratio:auto;flex:1;min-height:0;position:relative}.fill[data-astro-cid-hikbld7d] .frame[data-astro-cid-hikbld7d]>*{position:absolute;inset:0}}figcaption[data-astro-cid-hikbld7d]{color:var(--muted);font-size:var(--fs-meta);margin-top:.5rem}
+.about[data-astro-cid-ta2fbyqs]{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);padding-top:clamp(1.5rem,2.6vw,2.25rem);display:grid}.copy[data-astro-cid-ta2fbyqs]{grid-column:1/span 6}.images[data-astro-cid-ta2fbyqs]{flex-direction:column;grid-column:7/-1;align-items:center;gap:.5rem;display:flex}.images[data-astro-cid-ta2fbyqs] .car{width:100%}.images[data-astro-cid-ta2fbyqs] .music{width:82%}@media (width>=900px) and (height>=520px){.about[data-astro-cid-ta2fbyqs]{flex:1;min-height:0}.images[data-astro-cid-ta2fbyqs]{min-height:0}.images[data-astro-cid-ta2fbyqs] .car{flex:1}.images[data-astro-cid-ta2fbyqs] .music{flex:1.2}}.page-title[data-astro-cid-ta2fbyqs]{color:var(--accent);text-wrap:wrap;max-width:13.5em;margin-top:clamp(1rem,2vw,1.5rem);line-height:1.22}.accent-bar[data-astro-cid-ta2fbyqs]{margin-top:clamp(1.25rem,2vw,1.75rem)}.bio[data-astro-cid-ta2fbyqs]{max-width:36ch;margin-top:clamp(1.5rem,2.5vw,2rem);font-size:clamp(1.125rem,1rem + .5vw,1.625rem);line-height:1.32}.disciplines[data-astro-cid-ta2fbyqs]{max-width:40rem;margin-top:clamp(1.5rem,2.5vw,2rem)}.disciplines[data-astro-cid-ta2fbyqs] li[data-astro-cid-ta2fbyqs]{border-top:1px solid var(--rule);padding-block:.6rem .8rem}.disciplines[data-astro-cid-ta2fbyqs] h2[data-astro-cid-ta2fbyqs]{font-size:clamp(1.375rem,1.15rem + .8vw,2rem);font-weight:700;line-height:1.2}.disciplines[data-astro-cid-ta2fbyqs] p[data-astro-cid-ta2fbyqs]{font-size:var(--fs-body)}@media (width<=899px){.copy[data-astro-cid-ta2fbyqs],.images[data-astro-cid-ta2fbyqs]{grid-column:1/-1}.images[data-astro-cid-ta2fbyqs]{gap:1rem;margin-top:2rem}.images[data-astro-cid-ta2fbyqs] .music{width:100%}}
+</style></head><body data-astro-cid-z4jru4n3><a class="skip-link" href="#main" data-astro-cid-z4jru4n3>Skip to content</a><header class="wrap" data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-fill aria-label="Marcel Yoshida, home" data-astro-cid-nen7h5rs><span class="mark" aria-hidden="true" data-astro-cid-nen7h5rs></span><span data-astro-cid-nen7h5rs>Marcel Yoshida</span></a><nav aria-label="Main" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Home</span></a></li><li data-astro-cid-nen7h5rs><a href="/about/" aria-current="page" data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>About</span></a></li><li data-astro-cid-nen7h5rs><a href="/perspectives/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Perspectives</span></a></li><li data-astro-cid-nen7h5rs><a href="/contact/" data-fill data-astro-cid-nen7h5rs><span data-astro-cid-nen7h5rs>Contact</span></a></li></ul></nav></div></header><main id="main" class="wrap" data-astro-cid-z4jru4n3><div class="about" data-astro-cid-ta2fbyqs><div class="copy" data-astro-cid-ta2fbyqs><p class="label reveal" data-astro-cid-ta2fbyqs>About</p><h1 class="page-title" data-astro-cid-ta2fbyqs><span class="roll-text">A career across disciplines and cultures.</span><script>window.__roll.enter(document.currentScript.previousElementSibling);</script></h1><span class="accent-bar bar-in" aria-hidden="true" data-astro-cid-ta2fbyqs></span><script>
+        /* The bar ends exactly under the title's last character, however the title wraps. */
+        (function () {
+          var title = document.querySelector('.about .page-title');
+          var bar = document.querySelector('.about .accent-bar');
+          function fit() {
+            var range = document.createRange();
+            range.selectNodeContents(title);
+            var lines = range.getClientRects();
+            var last = lines[lines.length - 1];
+            if (last) bar.style.width = last.right - title.getBoundingClientRect().left + 'px';
+          }
+          fit();
+          document.fonts.ready.then(fit);
+          new ResizeObserver(fit).observe(title);
+        })();
+      </script><p class="bio reveal" style="--delay: 600ms" data-astro-cid-ta2fbyqs>A MECHANICAL engineer and international automotive executive whose career connects technical precision with artistic expression AND HOLISTIC HUMANISM. Experience spanning, E.G., Audi, Lamborghini, Italdesign-GIUGIARO and Zagato.</p><ul class="disciplines stagger" style="--from: 700ms" data-astro-cid-ta2fbyqs><li data-astro-cid-ta2fbyqs><h2 data-astro-cid-ta2fbyqs>Engineering</h2><p data-astro-cid-ta2fbyqs>MECHATRONICS, RACING, innovation and precision.</p></li><li data-astro-cid-ta2fbyqs><h2 data-astro-cid-ta2fbyqs>Leadership</h2><p data-astro-cid-ta2fbyqs>People, trust and transformation.</p></li><li data-astro-cid-ta2fbyqs><h2 data-astro-cid-ta2fbyqs>Culture</h2><p data-astro-cid-ta2fbyqs>Design, music and human emotion.</p></li></ul></div><div class="images" data-astro-cid-ta2fbyqs><figure class="figure reveal fill car" style="--ratio: 1.7777777777777777; --delay: 60ms" data-astro-cid-hikbld7d><div class="frame" data-astro-cid-hikbld7d><img src="/_astro/automotive.BItT0P-q_Z1xqPVd.webp" srcset="/_astro/automotive.BItT0P-q_Z12mrfY.webp 480w, /_astro/automotive.BItT0P-q_PqziY.webp 768w, /_astro/automotive.BItT0P-q_Z1xqPVd.webp 1024w, /_astro/automotive.BItT0P-q_2kEz6R.webp 1440w, /_astro/automotive.BItT0P-q_Z1o8rFM.webp 1920w" sizes="(min-width: 900px) 45vw, 100vw" width="2400" height="1350" alt="Marcel Yoshida crouching beside a dark grey sports car with blue stripes on a city street" loading="eager" fetchpriority="high" decoding="async" style="object-position:50% 60%" data-astro-cid-hikbld7d></div></figure><figure class="figure reveal fill music" style="--ratio: 1.25; --delay: 140ms" data-astro-cid-hikbld7d><div class="frame" data-astro-cid-hikbld7d><img src="/_astro/drums.C2Fpak88_1RoCAF.webp" srcset="/_astro/drums.C2Fpak88_Z2jvQVI.webp 480w, /_astro/drums.C2Fpak88_1RoCAF.webp 750w" sizes="(min-width: 900px) 37vw, 100vw" width="750" height="1334" alt="Marcel Yoshida playing the drums on stage" loading="lazy" fetchpriority="auto" decoding="async" style="object-position:50% 42%" data-astro-cid-hikbld7d></div></figure></div></div></main><script type="module">document.querySelectorAll(`a[data-fill]`).forEach(e=>{let t=document.createElement(`span`);t.className=`fill-layer`,t.setAttribute(`aria-hidden`,`true`),e.childNodes.forEach(e=>t.append(e.cloneNode(!0))),e.append(t)});</script></body></html>
